@@ -13,6 +13,7 @@
     "**/__fixtures__/**"
   ],
   "labels": ["dependencies"],
+  "minimumReleaseAge": "1 day",
   "packageRules": [
     {
       "description": "Build, test and packaging tooling. Nothing here reaches a consumer's rule set, so a green gate is the whole review. Majors stay individual so one broken tool cannot hold up the rest.",
@@ -76,5 +77,8 @@
   "postUpdateOptions": [
     "pnpmDedupe"
   ],
-  "rangeStrategy": "bump"
+  "rangeStrategy": "bump",
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "1 day"
+  }
 }

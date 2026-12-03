@@ -1,2 +1,12 @@
 packages:
   - examples/*
+
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  unrs-resolver: false
+
+minimumReleaseAge: 1440
+
+overrides:
+  '@typescript-eslint/utils': ^8.67.0
