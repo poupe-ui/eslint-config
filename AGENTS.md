@@ -532,3 +532,16 @@ unicorn plugin instance, causing FlatConfigComposer identity conflicts.
    package.json
 6. **Plugin Conflicts**: Different plugin instances = check version consistency
 7. **CSS Rule Errors**: Rules meant for JS don't work on CSS files
+8. **Fresh Releases Skipped**: `pnpm-workspace.yaml` sets
+   `minimumReleaseAge` to one day, and `renovate.json` waits the same.
+   pnpm leaves versions published less than a day ago out of resolution,
+   and fails with `ERR_PNPM_NO_MATURE_MATCHING_VERSION` when nothing
+   older satisfies the specifier. pnpm 11 and later default to one day,
+   but the explicit setting is not redundant there: it makes the check
+   strict, so a non-interactive install fails and an interactive one asks
+   before adding the young version to `minimumReleaseAgeExclude`. This
+   workspace keeps no exclusions, so decline
+9. **Ignored Build Scripts**: `allowBuilds` in `pnpm-workspace.yaml`
+   decides, per package, whether a dependency's build script runs. An
+   unlisted dependency with a build script makes pnpm 10 warn, and pnpm
+   11 and later fail the install with `ERR_PNPM_IGNORED_BUILDS`

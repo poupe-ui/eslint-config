@@ -445,21 +445,40 @@ informational and don't affect functionality.
 `eslint-plugin-tsdoc` pins `@typescript-eslint/utils` to `~8.56.0`, whose
 `typescript` peer range stops below 6.0.0, and the preset supplies
 TypeScript 6 to its own dependency chain. It is an install-time warning
-about a range, not a failure. To silence it, override the package in your
-project root:
+about a range, not a failure. To silence it, override the package in the
+`pnpm-workspace.yaml` at your project root:
 
-```jsonc
-// package.json — pnpm
-{
-  "pnpm": {
-    "overrides": {
-      "@typescript-eslint/utils": "^8.67.0"
-    }
-  }
-}
+```yaml
+overrides:
+  '@typescript-eslint/utils': ^8.67.0
 ```
 
-npm and Yarn users can use the equivalent `overrides` / `resolutions` field.
+pnpm 10.5 and later read settings from this file, and a single-package
+project can use it without a `packages` list. Versions before 10.5 read
+the override only from `pnpm.overrides` in `package.json`; pnpm 11 and
+later ignore that field.
+
+npm and Yarn users can use the equivalent `overrides` / `resolutions` field
+in `package.json`.
+
+#### Fresh releases and `minimumReleaseAge`
+
+pnpm holds back releases younger than its `minimumReleaseAge`. pnpm 11 and
+later default to one day, and when nothing older fits a range they install
+the lowest release in the range anyway and record it under
+`minimumReleaseAgeExclude` in `pnpm-workspace.yaml`, creating the file if
+the project has none. A project that sets `minimumReleaseAge` itself gets
+`ERR_PNPM_NO_MATURE_MATCHING_VERSION` instead; in a terminal, pnpm 11 and
+later ask first.
+
+This package's own releases are held back the same way: until a release
+reaches that age, a range resolves to the release before it.
+
+Renovate waits a day before raising this package's dependency ranges, so
+the default age resolves them. A longer age can still find a range's floor
+too young shortly after a release of this package: wait for it to age,
+install the previous release, or list the dependency under
+`minimumReleaseAgeExclude`.
 
 ### Debugging
 

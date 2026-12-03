@@ -4,10 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **deps**: Renovate waits a day before raising a dependency range, so
+  the floors it raises are at least a day old when a release declares
+  them, and resolve under the one-day `minimumReleaseAge` that pnpm 11
+  and later apply by default
+
 ### Documentation
 
 - Documented the TypeScript versions the preset is tested with, and the
   caveats for TypeScript 7 projects
+- Documented the `pnpm-workspace.yaml` form of the
+  `@typescript-eslint/utils` override that silences the
+  `eslint-plugin-tsdoc` peer warning; pnpm 11 and later ignore the `pnpm`
+  field in `package.json`, the only form shown before
+- Documented how pnpm's `minimumReleaseAge` treats fresh releases of this
+  package and its dependencies, and what to do when a longer age rejects
+  one
 
 ## [0.10.2] - 2026-09-07
 
