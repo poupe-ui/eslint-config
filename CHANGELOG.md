@@ -7,9 +7,9 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - **deps**: Renovate waits a day before raising a dependency range, so
-  the floors it raises are at least a day old when a release declares
-  them, and resolve under the one-day `minimumReleaseAge` that pnpm 11
-  and later apply by default
+  the lowest version each raised range allows is at least a day old when
+  a release declares it, and resolves under the one-day
+  `minimumReleaseAge` that pnpm 11 and later apply by default
 
 ### Documentation
 

@@ -472,13 +472,14 @@ the project has none. A project that sets `minimumReleaseAge` itself gets
 later ask first.
 
 This package's own releases are held back the same way: until a release
-reaches that age, a range resolves to the release before it.
+reaches that age, a range resolves to the newest release old enough that
+still fits it. If none fits, pnpm does what the paragraph above describes.
 
 Renovate waits a day before raising this package's dependency ranges, so
-the default age resolves them. A longer age can still find a range's floor
-too young shortly after a release of this package: wait for it to age,
-install the previous release, or list the dependency under
-`minimumReleaseAgeExclude`.
+the default age resolves them. With a longer age, the lowest version a
+range allows can still be too young shortly after a release of this
+package: wait for it to age, install the previous release, or list the
+dependency under `minimumReleaseAgeExclude`.
 
 ### Debugging
 
