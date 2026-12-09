@@ -9,4 +9,4 @@ allowBuilds:
 minimumReleaseAge: 1440
 
 overrides:
-  '@typescript-eslint/utils': ^8.67.0
+  '@typescript-eslint/utils': ^8.75.0
