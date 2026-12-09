@@ -107,7 +107,7 @@ format and is written in TypeScript.
 │       └── with-poupe.types.ts  # Type-level tests for withPoupe
 ├── examples/         # Example implementations
 │   ├── playground-standard/     # Basic JS/TS example (ESLint 10, TS 6)
-│   ├── playground-eslint9/      # Basic JS/TS example (ESLint 9, TS 5.9)
+│   ├── playground-ts5/          # Basic JS/TS example (ESLint 10.4, TS 5.9)
 │   ├── playground-ts7/          # Basic JS/TS example (TS 7)
 │   ├── playground-nuxt/         # Nuxt.js application example
 │   └── playground-nuxt-module/  # Nuxt module development example
@@ -272,7 +272,7 @@ testing different usage scenarios:
 
 1. **playground-standard**: Basic JavaScript/TypeScript project
    (inherits the workspace ESLint, currently v10; pins TypeScript 6)
-2. **playground-eslint9**: Same project pinned to ESLint 9 — the lower
+2. **playground-ts5**: Same project pinned to ESLint 10.4 — the lower
    bound of the peer range — and to TypeScript 5.9
 3. **playground-ts7**: Same project with TypeScript 7 as its only
    compiler — `tsc` is the native compiler, while ESLint parses through

@@ -61,8 +61,8 @@
       "rangeStrategy": "in-range-only"
     },
     {
-      "description": "playground-eslint9 pins the lower bound of the eslint peer range, and a TypeScript older than the one the preset declares, deliberately. Bumping it would leave nothing exercising the floor.",
-      "matchFileNames": ["examples/playground-eslint9/package.json"],
+      "description": "playground-ts5 pins the lower bound of the eslint peer range, and a TypeScript older than the one the preset declares, deliberately. Bumping it would leave nothing exercising the minimum.",
+      "matchFileNames": ["examples/playground-ts5/package.json"],
       "matchPackageNames": ["@eslint/js", "eslint", "typescript"],
       "enabled": false
     },

@@ -14,11 +14,11 @@ import { defineConfig } from '@poupe/eslint-config';
 export default defineConfig();
 ```
 
-## playground-eslint9
+## playground-ts5
 
-Like `playground-standard`, but pinned to ESLint 9 — the lower bound of the
-peer range — and to TypeScript 5.9, so the suite lints at both ends of the
-ESLint range and type-checks the declarations with both compilers.
+Like `playground-standard`, but pinned to ESLint 10.4 — the lower bound of
+the peer range — and to TypeScript 5.9, so the suite lints at both ends of
+the ESLint range and type-checks the declarations with both compilers.
 
 ## playground-ts7
 
