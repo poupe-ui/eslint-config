@@ -8,14 +8,22 @@
 
 import { defineConfig, reconcilePlugins, withConfig, withPoupe } from '../../dist/index.mjs';
 
-let failures = 0;
+const failures = (() => {
+  let count = 0;
+  return {
+    add: () => {
+      count++;
+    },
+    count: () => count,
+  };
+})();
 
 function check(name, value) {
   if (typeof value === 'function') {
     console.log(`  ok ${name}`);
   } else {
     console.error(`  FAIL ${name}: expected function, got ${typeof value}`);
-    failures++;
+    failures.add();
   }
 }
 
@@ -24,7 +32,7 @@ function checkArray(name, value) {
     console.log(`  ok ${name} (${value.length} configs)`);
   } else {
     console.error(`  FAIL ${name}: expected array, got ${typeof value}`);
-    failures++;
+    failures.add();
   }
 }
 
@@ -37,8 +45,8 @@ check('reconcilePlugins', reconcilePlugins);
 // Verify defineConfig() produces a config array
 checkArray('defineConfig()', defineConfig());
 
-if (failures > 0) {
-  throw new Error(`${failures} failure(s)`);
+if (failures.count() > 0) {
+  throw new Error(`${failures.count()} failure(s)`);
 }
 
 console.log(`\nok ${process.version} — all checks passed`);
