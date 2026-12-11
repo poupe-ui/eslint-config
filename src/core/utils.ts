@@ -118,7 +118,7 @@ export const withoutPlugin = (pluginNames?: string | string[], ...configs: Confi
  */
 export function reconcilePlugins(configs: Config[]): Config[] {
   const canonical = new Map<string, Plugin>();
-  let changed = false;
+  let hasChanges = false;
 
   const result = configs.map((config) => {
     if (!config.plugins) {
@@ -126,21 +126,21 @@ export function reconcilePlugins(configs: Config[]): Config[] {
     }
 
     // First pass — register canonical instances, detect conflicts
-    let configChanged = false;
+    let hasConflicts = false;
     for (const [name, plugin] of Object.entries(config.plugins)) {
       if (!canonical.has(name)) {
         canonical.set(name, plugin);
       } else if (canonical.get(name) !== plugin) {
-        configChanged = true;
+        hasConflicts = true;
       }
     }
 
-    if (!configChanged) {
+    if (!hasConflicts) {
       return config;
     }
 
     // Second pass — build reconciled plugins (only when conflicts exist)
-    changed = true;
+    hasChanges = true;
     const reconciled: Plugins = {};
     for (const [name, plugin] of Object.entries(config.plugins)) {
       reconciled[name] = canonical.get(name) ?? plugin;
@@ -149,5 +149,5 @@ export function reconcilePlugins(configs: Config[]): Config[] {
     return { ...config, plugins: reconciled };
   });
 
-  return changed ? result : configs;
+  return hasChanges ? result : configs;
 }
