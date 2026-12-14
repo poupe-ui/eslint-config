@@ -333,15 +333,20 @@ export function getJavaScriptRulesToDisable(): Record<string, 'off'> {
   ];
 
   for (const { name, plugin } of plugins) {
-    if (plugin.rules) {
-      // Create a fake config with all plugin rules enabled
-      const allRulesConfig = {
-        rules: Object.fromEntries(
-          Object.keys(plugin.rules).map((ruleName) => [`${name}/${ruleName}`, 'error']),
-        ),
-      };
-      analyzeConfigForCSSRules(allRulesConfig, rulesToDisable);
+    if (!plugin.rules) {
+      // Cannot happen: both are rule plugins this package depends on. The
+      // guard exists because unicorn's `ESLint.Plugin` type makes `rules`
+      // optional.
+      throw new Error(`[@poupe/eslint-config] plugin ${name} has no rules`);
     }
+
+    // Create a fake config with all plugin rules enabled
+    const allRulesConfig = {
+      rules: Object.fromEntries(
+        Object.keys(plugin.rules).map((ruleName) => [`${name}/${ruleName}`, 'error']),
+      ),
+    };
+    analyzeConfigForCSSRules(allRulesConfig, rulesToDisable);
   }
 
   // 2. Also analyze actual configs to catch core ESLint rules and any custom rules

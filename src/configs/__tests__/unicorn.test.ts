@@ -37,7 +37,7 @@ const lintSource = (
   );
 };
 
-const flagsAbbreviation = (messages: Linter.LintMessage[]): boolean =>
+const hasAbbreviationReport = (messages: Linter.LintMessage[]): boolean =>
   messages.some((m) => m.ruleId === 'unicorn/prevent-abbreviations');
 
 interface FilenameCaseOptions {
@@ -155,21 +155,21 @@ describe('unicorn configuration', () => {
     const preset = mustConfigByName(poupeUnicornConfigs, 'poupe/unicorn');
 
     it('flags an unlisted abbreviation under the bare preset', () => {
-      expect(flagsAbbreviation(lintSource('const doc = 1;', preset))).toBe(true);
+      expect(hasAbbreviationReport(lintSource('const doc = 1;', preset))).toBe(true);
     });
 
     it('allows the token once withAbbreviations adds it', () => {
       const messages = lintSource(
         'const doc = 1;', preset, withAbbreviations(['doc']),
       );
-      expect(flagsAbbreviation(messages)).toBe(false);
+      expect(hasAbbreviationReport(messages)).toBe(false);
     });
 
     it('keeps the rule active for other abbreviations', () => {
       const messages = lintSource(
         'const arr = [];', preset, withAbbreviations(['doc']),
       );
-      expect(flagsAbbreviation(messages)).toBe(true);
+      expect(hasAbbreviationReport(messages)).toBe(true);
     });
   });
 

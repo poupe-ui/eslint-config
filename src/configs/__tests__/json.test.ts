@@ -110,10 +110,10 @@ describe('JSON Configuration', () => {
     });
 
     it('should sort dependencies alphabetically', () => {
-      const depsPattern = sortKeysRule[2];
+      const dependenciesPattern = sortKeysRule[2];
 
-      expect(depsPattern.pathPattern).toBe('^(dependencies|devDependencies|peerDependencies|optionalDependencies)$');
-      expect(depsPattern.order).toEqual({ type: 'asc' });
+      expect(dependenciesPattern.pathPattern).toBe('^(dependencies|devDependencies|peerDependencies|optionalDependencies)$');
+      expect(dependenciesPattern.order).toEqual({ type: 'asc' });
     });
 
     it('should sort other second-level objects alphabetically', () => {

@@ -148,9 +148,9 @@ function testMarkdownRules(exampleName) {
   if (mdConfig.rules['markdownlint/md013']) {
     console.log('  ✅ Markdown linting is configured for .md files');
     return [];
-  } else {
-    return ['Markdown linting is not configured for .md files'];
   }
+
+  return ['Markdown linting is not configured for .md files'];
 }
 
 // Test JSON-specific rules
@@ -274,6 +274,6 @@ for (const example of examples) {
 if (hasErrors) {
   console.error('\n❌ Some tests failed!');
   throw new Error('Some tests failed');
-} else {
-  console.log('\n✅ All tests passed!');
 }
+
+console.log('\n✅ All tests passed!');

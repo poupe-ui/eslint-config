@@ -602,7 +602,7 @@ describe('CSS Configuration', () => {
         })
         .map(([key]) => key);
 
-      const jsRulesEnabled = enabledRules.filter((rule) => rule in jsRulesToDisable);
+      const jsRulesEnabled = enabledRules.filter((rule) => Object.hasOwn(jsRulesToDisable, rule));
       expect(jsRulesEnabled).toHaveLength(0);
     });
 
