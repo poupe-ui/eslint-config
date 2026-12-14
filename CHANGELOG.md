@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
+- **deps**: Raised the `eslint` peer from `^9.39.4 || ^10` to `^10.4.0`,
+  and `@eslint/js` to `^10.0.1`, dropping ESLint 9 (breaking), which npm
+  marks as no longer supported
+- **engines**: Narrowed `node` from `^20.19.0 || ^22.13.0 || >=24` to
+  `^22.13.0 || >=24`, dropping Node.js 20 (breaking), which reached its
+  end of life on 2026-04-30
 - **deps**: Renovate waits a day before raising a dependency range, so
   the lowest version each raised range allows is at least a day old when
   a release declares it, and resolves under the one-day
@@ -22,6 +28,16 @@ All notable changes to this project will be documented in this file.
 - Documented how pnpm's `minimumReleaseAge` treats fresh releases of this
   package and its dependencies, and what to do when a longer age rejects
   one
+
+### Internal
+
+- **examples**: Renamed `playground-eslint9` to `playground-ts5` and
+  moved it to ESLint 10.4, the lower bound of the peer range; it keeps
+  TypeScript 5.9
+- **ci**: Dropped Node.js 20 from the compat matrix and added 22.13, the
+  lowest version `engines.node` allows. The compat job installs the
+  package alone, without the playgrounds, whose Nuxt dependencies need a
+  newer Node.js 22
 
 ## [0.10.2] - 2026-09-07
 

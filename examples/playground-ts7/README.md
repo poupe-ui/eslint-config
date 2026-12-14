@@ -64,6 +64,6 @@ pnpm type-check
 ## Related Examples
 
 - [Standard playground](../playground-standard) - ESLint 10 + TypeScript 6
-- [ESLint 9 playground](../playground-eslint9) - ESLint 9 + TypeScript 5.9
+- [TypeScript 5 playground](../playground-ts5) - ESLint 10.4 + TypeScript 5.9
 - [Nuxt app example](../playground-nuxt) - For Nuxt.js applications
 - [Nuxt module example](../playground-nuxt-module) - For module development

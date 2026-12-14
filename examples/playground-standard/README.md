@@ -7,7 +7,7 @@ dependencies they are, so it always exercises whatever ESLint major the
 repo ships (currently **v10**). It does pin **TypeScript 6**, the major the
 preset declares for its own parsing, so the generated type declarations are
 type-checked against that compiler. For the lower bound of the ESLint peer
-range, see [`playground-eslint9`](../playground-eslint9).
+range, see [`playground-ts5`](../playground-ts5).
 
 ## Usage
 
@@ -34,6 +34,6 @@ pnpm lint:check
 
 ## Related Examples
 
-- [ESLint 9 playground](../playground-eslint9) - ESLint 9 + TypeScript 5.9
+- [TypeScript 5 playground](../playground-ts5) - ESLint 10.4 + TypeScript 5.9
 - [Nuxt app example](../playground-nuxt) - For Nuxt.js applications
 - [Nuxt module example](../playground-nuxt-module) - For module development

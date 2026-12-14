@@ -1,6 +1,6 @@
-# ESLint 9 Configuration Test
+# ESLint 10.4 Configuration Test
 
-This tests the standard configuration on ESLint 9 with markdownlint.
+This tests the standard configuration on ESLint 10.4 with markdownlint.
 
 ## Test Cases
 

@@ -23,7 +23,7 @@ Vue.js, and Tailwind CSS support.
 
 > [!NOTE]
 > This preset uses the new [ESLint flat config][flat-config] format and
-> supports ESLint v9 or v10 on Node.js 20.19+, 22.13+, or 24+.
+> supports ESLint 10, from 10.4, on Node.js 22.13+ or 24+.
 >
 > ESLint parses your TypeScript with the compiler the preset brings,
 > currently TypeScript 6 — not the one your project builds with, which is
@@ -98,7 +98,7 @@ resolves TypeScript from your project rather than from this preset.
 
 | Your TypeScript | ESLint | Tested                                       |
 | --------------- | ------ | -------------------------------------------- |
-| 5.9             | 9      | Yes                                          |
+| 5.9             | 10     | Yes                                          |
 | 6.0             | 10     | Yes, including Nuxt applications and modules |
 | 7.0             | 10     | Yes, with pnpm, from 0.10.2                  |
 
@@ -384,9 +384,9 @@ this ESLint configuration in different scenarios:
 * **[playground-standard](./examples/playground-standard)** - Basic
   JavaScript/TypeScript projects (inherits the workspace ESLint, currently
   v10; pins TypeScript 6, the major the preset declares for its own parsing)
-* **[playground-eslint9](./examples/playground-eslint9)** - Basic
-  JavaScript/TypeScript projects (pinned to ESLint 9, the lower bound of the
-  peer range, and to TypeScript 5.9)
+* **[playground-ts5](./examples/playground-ts5)** - Basic
+  JavaScript/TypeScript projects (pinned to ESLint 10.4, the lower bound of
+  the peer range, and to TypeScript 5.9)
 * **[playground-ts7](./examples/playground-ts7)** - Basic
   JavaScript/TypeScript projects (TypeScript 7 as the only compiler)
 * **[playground-nuxt](./examples/playground-nuxt)** - Nuxt.js applications
