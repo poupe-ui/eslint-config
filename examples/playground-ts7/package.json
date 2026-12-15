@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@poupe/eslint-config": "workspace:^",
-    "npm-run-all2": "^8.0.4",
+    "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.5",
     "typescript": "^7.0.2"
   }
