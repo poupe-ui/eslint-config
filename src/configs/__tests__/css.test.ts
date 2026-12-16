@@ -1,7 +1,8 @@
+import css from '@eslint/css';
 import { ESLint, type Linter } from 'eslint';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { defineConfig } from '../../index';
+import { defineConfig, GLOB_CSS } from '../../index';
 import { getJavaScriptRulesToDisable } from '../css-filter';
 
 // Strip trailing whitespace from each line in template literals
@@ -10,13 +11,24 @@ function trim(code: string): string {
   return code.replaceAll(/[^\S\n]+$/gm, '');
 }
 
+const { configs: cssConfigs } = css;
+
 describe('CSS Configuration', () => {
   let eslint: ESLint;
 
+  // css/no-invalid-at-rules runs at its recommended value, not the
+  // preset's `off`, so the Tailwind rows show when the override in
+  // poupeCssRules can be removed
   beforeEach(() => {
     eslint = new ESLint({
       overrideConfigFile: true,
-      baseConfig: defineConfig() as Linter.Config[],
+      baseConfig: defineConfig({
+        files: [GLOB_CSS],
+        rules: {
+          'css/no-invalid-at-rules':
+            cssConfigs.recommended.rules['css/no-invalid-at-rules'],
+        },
+      }) as Linter.Config[],
     });
   });
 
@@ -364,15 +376,19 @@ describe('CSS Configuration', () => {
       expect(results[0].errorCount).toBe(0);
     });
 
-    it('should parse container query variants', async () => {
+    // The rule rejects `@sm` and the other container query variants, as
+    // tailwind-csstree's @apply parser stops at an at-keyword; this row
+    // failing means the override can go
+    it('should reject container query variants in @apply', async () => {
       const code = trim(`
         .responsive-card {
-          @apply @container:p-4 @sm:p-6 @md:p-8;
+          @apply @sm:p-6 @md:p-8;
           @apply @lg:grid-cols-2 @xl:grid-cols-3;
         }
       `);
       const results = await eslint.lintText(code, { filePath: 'test.css' });
-      expect(results[0].errorCount).toBe(0);
+      const ruleIds = new Set(results[0].messages.map((m) => m.ruleId));
+      expect(ruleIds).toEqual(new Set(['css/no-invalid-at-rules']));
     });
 
     it('should parse supports query variants', async () => {
@@ -503,6 +519,39 @@ describe('CSS Configuration', () => {
 
     it('should parse @plugin directive', async () => {
       const code = '@plugin "./custom-plugin.js";\n';
+      const results = await eslint.lintText(code, { filePath: 'test.css' });
+      expect(results[0].errorCount).toBe(0);
+    });
+
+    it('should parse @plugin directive with options', async () => {
+      const code = trim(`
+        @plugin "@tailwindcss/typography" {
+          className: wysiwyg;
+        }
+      `);
+      const results = await eslint.lintText(code, { filePath: 'test.css' });
+      expect(results[0].errorCount).toBe(0);
+    });
+
+    it('should parse @plugin directive with list options', async () => {
+      const code = trim(`
+        @plugin "daisyui" {
+          themes: light --default, dark --prefersdark;
+          logs: false;
+        }
+      `);
+      const results = await eslint.lintText(code, { filePath: 'test.css' });
+      expect(results[0].errorCount).toBe(0);
+    });
+
+    it('should parse @slot inside @custom-variant', async () => {
+      const code = trim(`
+        @custom-variant theme-midnight {
+          &:where([data-theme="midnight"] *) {
+            @slot;
+          }
+        }
+      `);
       const results = await eslint.lintText(code, { filePath: 'test.css' });
       expect(results[0].errorCount).toBe(0);
     });

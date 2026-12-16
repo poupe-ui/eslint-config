@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file.
   the lowest version each raised range allows is at least a day old when
   a release declares it, and resolves under the one-day
   `minimumReleaseAge` that pnpm 11 and later apply by default
+- **deps**: Updated `@eslint/css` ^1.4.0 → ^2.0.1 and `tailwind-csstree`
+  ^0.3.3 → ^0.4.4
 
 ### Documentation
 

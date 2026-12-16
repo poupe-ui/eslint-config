@@ -13,17 +13,17 @@ const { configs: cssConfigs } = css;
 
 // Poupe-specific CSS rules
 export const poupeCssRules: Rules = {
-  // Tailwind CSS v4: customSyntax covers at-rule names but prelude
-  // validation still rejects complex patterns (modifiers, arbitrary values)
+  // tailwind-csstree's @apply parser stops at an at-keyword, so container
+  // query variants such as `@sm:p-6` fail prelude validation
   'css/no-invalid-at-rules': 'off',
 
   // CSS nesting (&) is widely supported across all major browsers
   'css/use-baseline': ['error', { allowSelectors: ['nesting'] }],
 };
 
-// tailwind-csstree covers all Tailwind v4 at-rules:
-//   @apply, @import, @config, @theme, @source,
-//   @utility, @variant, @custom-variant, @plugin, @reference
+// tailwind-csstree's tailwind4 defines the Tailwind v4 at-rules:
+//   @apply, @import, @config, @theme, @source, @utility,
+//   @variant, @custom-variant, @slot, @plugin, @reference
 //
 // We extend with @tailwind for legacy v3 compatibility.
 //
@@ -51,7 +51,7 @@ export const poupeCSSConfigs: Config[] = [{
     css: css as unknown as Plugin,
   },
   language: 'css/css',
-  languageOptions: { tolerant: true, customSyntax } as Config['languageOptions'],
+  languageOptions: { tolerant: true, customSyntax },
   rules: {
     ...cssConfigs.recommended.rules,
     ...poupeCssRules,

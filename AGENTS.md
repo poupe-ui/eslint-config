@@ -161,7 +161,7 @@ This is particularly important for Tailwind CSS's extended syntax.
 ```typescript
 languageOptions: {
   tolerant: true, // Enable tolerant mode for Tailwind CSS compatibility
-  customSyntax: customSyntax as SyntaxConfig, // tailwind-csstree + @tailwind
+  customSyntax, // tailwind-csstree's tailwind4, extended with @tailwind
 }
 ```
 
